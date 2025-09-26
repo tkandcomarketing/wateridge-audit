@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wateridge Group - Seller Funnel Audit Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #FFFFFF;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+        }
+        
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #114955 0%, #1a5a67 100%);
+            color: white;
+            padding: 4rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: rgba(240, 196, 184, 0.1);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .company-name {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .report-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .report-subtitle {
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .report-date {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+        
+        /* Executive Summary */
+        .executive-summary {
+            background: #F4FDFF;
+            padding: 4rem 3rem;
+        }
+        
+        .section-header {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.4rem;
+            color: #114955;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .insight-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(17, 73, 85, 0.08);
+            border-left: 4px solid #F0C4B8;
+        }
+        
+        .insight-number {
+            font-family: 'Lato', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #114955;
+            margin-bottom: 0.5rem;
+        }
+        
+        .insight-title {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #114955;
+            margin-bottom: 1rem;
+        }
+        
+        .insight-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        /* KPI Section */
+        .kpi-section {
+            padding: 4rem 3rem;
+            background: white;
+        }
+        
+        .kpi-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        .kpi-table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(17, 73, 85, 0.08);
+            margin-bottom: 3rem;
+        }
+        
+        .kpi-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .kpi-table th {
+            background: #114955;
+            color: white;
+            padding: 1.2rem;
+            text-align: left;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .kpi-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #F5F5F5;
+            vertical-align: top;
+        }
+        
+        .kpi-table tr:hover {
+            background: #F4FDFF;
+        }
+        
+        .metric-name {
+            font-weight: 600;
+            color: #114955;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-critical { background: #e74c3c; }
+        .status-high { background: #f39c12; }
+        .status-medium { background: #f1c40f; }
+        .status-maintain { background: #27ae60; }
+        
+        /* Priority badges */
+        .priority-badge {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .priority-critical {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        
+        .priority-high {
+            background: #fed7aa;
+            color: #ea580c;
+            border: 1px solid #fdba74;
+        }
+        
+        .priority-medium {
+            background: #fef3c7;
+            color: #d97706;
+            border: 1px solid #fde68a;
+        }
+        
+        /* Opportunity Matrix */
+        .opportunity-section {
+            background: #FCEFEA;
+            padding: 4rem 3rem;
+        }
+        
+        .priority-grid {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .priority-category {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(17, 73, 85, 0.08);
+        }
+        
+        .priority-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .priority-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+        
+        .priority-title {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #114955;
+        }
+        
+        .priority-subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+        
+        .opportunity-list {
+            list-style: none;
+        }
+        
+        .opportunity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #F5F5F5;
+        }
+        
+        .opportunity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .opportunity-details h4 {
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            color: #114955;
+            margin-bottom: 0.5rem;
+        }
+        
+        .opportunity-description {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .opportunity-impact {
+            text-align: right;
+            flex-shrink: 0;
+            margin-left: 2rem;
+        }
+        
+        .impact-amount {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #114955;
+            margin-bottom: 0.2rem;
+        }
+        
+        .impact-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Revenue Summary */
+        .revenue-summary {
+            background: linear-gradient(135deg, #E0F1F4 0%, #F4FDFF 100%);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .revenue-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.8rem;
+            color: #114955;
+            margin-bottom: 1rem;
+        }
+        
+        .total-opportunity {
+            font-family: 'Lato', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #114955;
+            margin-bottom: 0.5rem;
+        }
+        
+        .confidence-note {
+            font-size: 0.95rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Bottom Line */
+        .bottom-line {
+            background: #114955;
+            color: white;
+            padding: 4rem 3rem;
+            text-align: center;
+        }
+        
+        .bottom-line-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .bottom-line-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .key-point {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .key-point h4 {
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #F0C4B8;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #F4FDFF;
+            padding: 2rem 3rem;
+            text-align: center;
+        }
+        
+        .next-steps-cta {
+            background: #F0C4B8;
+            color: #114955;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(240, 196, 184, 0.3);
+        }
+        
+        .next-steps-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(240, 196, 184, 0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .report-title {
+                font-size: 2.2rem;
+            }
+            
+            .kpi-section,
+            .opportunity-section,
+            .executive-summary {
+                padding: 2rem 1.5rem;
+            }
+            
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .total-opportunity {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="company-name">The Wateridge Group</div>
+                <h1 class="report-title">Seller Funnel Audit Report</h1>
+                <p class="report-subtitle">Strategic Assessment & Opportunity Analysis</p>
+                <div class="report-date">September 25, 2025</div>
+            </div>
+        </header>
+
+        <!-- Executive Summary -->
+        <section class="executive-summary">
+            <h2 class="section-header">Strategic Assessment</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto; font-size: 1.1rem; color: #666;">Three Critical Insights</p>
+            
+            <div class="insight-grid">
+                <div class="insight-card">
+                    <div class="insight-number">1</div>
+                    <h3 class="insight-title">The Sleeping Giant</h3>
+                    <p class="insight-text"><strong>$117K in dormant revenue sits untapped.</strong> 140 leads (72% of your database) aren't receiving systematic follow-up, while your broken Smart Plan sequence fails to nurture prospects. The infrastructure exists—the execution doesn't.</p>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-number">2</div>
+                    <h3 class="insight-title">Systems Before Scale</h3>
+                    <p class="insight-text"><strong>Your tech stack is working against you.</strong> Broken integrations, missing SMS automation, and zero spend tracking create blind spots that prevent strategic growth. Foundation repair unlocks optimization.</p>
+                </div>
+                
+                <div class="insight-card">
+                    <div class="insight-number">3</div>
+                    <h3 class="insight-title">Proven Performer, Limited Reach</h3>
+                    <p class="insight-text"><strong>You convert at 85% (vs 65% industry average) with premium pricing ($790K average).</strong> The constraint isn't conversion...it's activation. Multi-channel automation multiplies your proven success.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Section -->
+        <section class="kpi-section">
+            <h2 class="section-header">Key Performance Indicators (KPI's):
+                <br>What to Measure and Why</h2>
+            <p class="kpi-intro">Most critical metrics that drive towards goals and success:</p>
+            
+            <div style="max-width: 800px; margin: 0 auto 3rem auto; background: #F4FDFF; border-radius: 12px; padding: 2.5rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div style="display: flex; align-items: center; font-size: 1rem; color: #114955;">
+                        <strong style="margin-right: 0.5rem;">Annual Revenue</strong> → <span style="margin-left: 0.5rem; color: #666;">Growth</span>
+                    </div>
+                    <div style="display: flex; align-items: center; font-size: 1rem; color: #114955;">
+                        <strong style="margin-right: 0.5rem;">Marketing ROI</strong> → <span style="margin-left: 0.5rem; color: #666;">Profitability</span>
+                    </div>
+                    <div style="display: flex; align-items: center; font-size: 1rem; color: #114955;">
+                        <strong style="margin-right: 0.5rem;">Cost Per Listing</strong> → <span style="margin-left: 0.5rem; color: #666;">Sustainability</span>
+                    </div>
+                    <div style="display: flex; align-items: center; font-size: 1rem; color: #114955;">
+                        <strong style="margin-right: 0.5rem;">Database Activation Rate</strong> → <span style="margin-left: 0.5rem; color: #666;">Opportunity</span>
+                    </div>
+                    <div style="display: flex; align-items: center; font-size: 1rem; color: #114955;">
+                        <strong style="margin-right: 0.5rem;">Digital Lead Source Attribution</strong> → <span style="margin-left: 0.5rem; color: #666;">Scalability</span>
+                    </div>
+                    <div style="display: flex; align-items: center; font-size: 1rem; color: #114955;">
+                        <strong style="margin-right: 0.5rem;">Monthly New Lead Volume</strong> → <span style="margin-left: 0.5rem; color: #666;">Growth Engine Health</span>
+                    </div>
+                </div>
+                <p style="text-align: center; font-style: italic; color: #666; font-size: 1rem; line-height: 1.6; margin: 0;">
+                    Insight and understanding into these core metrics will unlock strategic decision-making, which translates to higher profitability at less sweat equity.
+                </p>
+            </div>
+            
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem auto; font-size: 1.1rem; color: #666; font-family: 'Lato', sans-serif; font-weight: 700;">KPI Scorecard - 2025 In-Year Audit Baseline Metrics</p>
+            
+            <div class="kpi-table-container">
+                <table class="kpi-table">
+                    <thead>
+                        <tr>
+                            <th>Core Metric</th>
+                            <th>Pre-Audit</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>YTD</th>
+                            <th>Target</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="metric-name">Annual Revenue</span></td>
+                            <td>$215K</td>
+                            <td><span class="status-indicator status-maintain"></span>On Track</td>
+                            <td><span class="priority-badge priority-high">HIGH</span></td>
+                            <td>$215K</td>
+                            <td>$375K</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metric-name">Marketing ROI</span></td>
+                            <td>Unmeasured</td>
+                            <td><span class="status-indicator status-critical"></span>Critical Gap</td>
+                            <td><span class="priority-badge priority-critical">CRITICAL</span></td>
+                            <td>2,085%</td>
+                            <td>200%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metric-name">Cost Per Listing</span></td>
+                            <td>Unmeasured</td>
+                            <td><span class="status-indicator status-critical"></span>Sustainability Gap</td>
+                            <td><span class="priority-badge priority-critical">CRITICAL</span></td>
+                            <td>$702</td>
+                            <td>$2,000</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metric-name">Database Activation Rate</span></td>
+                            <td>Unmeasured</td>
+                            <td><span class="status-indicator status-critical"></span>Nurture Gap</td>
+                            <td><span class="priority-badge priority-high">HIGH</span></td>
+                            <td>&lt;1% (140 dormant / 72% untapped)</td>
+                            <td>25%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metric-name">Digital Lead Attribution</span></td>
+                            <td>Unmeasured</td>
+                            <td><span class="status-indicator status-medium"></span>Growth Gap</td>
+                            <td><span class="priority-badge priority-medium">MEDIUM</span></td>
+                            <td>11%</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="metric-name">Monthly New Lead Volume</span></td>
+                            <td>Variable / Unmeasured</td>
+                            <td><span class="status-indicator status-critical"></span>Growth Gap</td>
+                            <td><span class="priority-badge priority-critical">CRITICAL</span></td>
+                            <td>13 / mo (seasonal event inflation)<br>5 digital leads / mo</td>
+                            <td>20+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Opportunity Matrix -->
+        <section class="opportunity-section">
+            <h2 class="section-header">Strategic Assessment Matrix</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem auto; font-size: 1.1rem; color: #666;">Problems → Solutions → Impact</p>
+            
+            <div class="priority-grid">
+                <!-- Critical Priorities -->
+                <div class="priority-category">
+                    <div class="priority-header">
+                        <div class="priority-icon">🔥</div>
+                        <div>
+                            <div class="priority-title">CRITICAL PRIORITY OPPORTUNITIES</div>
+                            <div class="priority-subtitle">80% Impact - Fix First</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="opportunity-list">
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>Database Reactivation Crisis</h4>
+                                <p class="opportunity-description">140 leads (72%) dormant with no nurturing → Multi-channel re-engagement sequences + Smart Plan rebuild</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">$12K</div>
+                                <div class="impact-label">2026 Impact</div>
+                            </div>
+                        </li>
+                        
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>SMS Channel Gap</h4>
+                                <p class="opportunity-description">Email-only automation (55x performance gap) → SMS integration with Lofty + behavioral triggers</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">$38.6K</div>
+                                <div class="impact-label">2026 Impact</div>
+                            </div>
+                        </li>
+                        
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>ROI Tracking Blindness</h4>
+                                <p class="opportunity-description">Lack of tracking → Measurement system + cost-per-listing tracking</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">Strategic</div>
+                                <div class="impact-label">Decision Power</div>
+                            </div>
+                        </li>
+                        
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>Smart Plan Quality Issues</h4>
+                                <p class="opportunity-description">42-step sequence with typos, generic content, deliverability problems → Complete rebuild with seller-focused copy</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">$1.5K</div>
+                                <div class="impact-label">2026 Impact</div>
+                            </div>
+                        </li>
+                        
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>System Integration Breakdown</h4>
+                                <p class="opportunity-description">Lofty ↔ MailChimp broken, manual processes → Tech integration repair + automated data flow</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">$16.8K</div>
+                                <div class="impact-label">Annual Efficiency</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- High Priority -->
+                <div class="priority-category">
+                    <div class="priority-header">
+                        <div class="priority-icon">📈</div>
+                        <div>
+                            <div class="priority-title">HIGH PRIORITY OPPORTUNITIES</div>
+                            <div class="priority-subtitle">15% Impact - Strategic Growth</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="opportunity-list">
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>Homebot Underutilization</h4>
+                                <p class="opportunity-description">1 of 195 leads signed up (0.5% opt-in) → CAN-SPAM compliant opt-in campaign + lead magnet integration</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">$15K</div>
+                                <div class="impact-label">2026 Impact</div>
+                            </div>
+                        </li>
+                        
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>Event Marketing Follow-Up</h4>
+                                <p class="opportunity-description">40% of leads from events without systematic nurture → Event prospect sequences</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">$33K</div>
+                                <div class="impact-label">2026 Impact</div>
+                            </div>
+                        </li>
+                        
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>Pipeline Velocity Measurement</h4>
+                                <p class="opportunity-description">12+ month cycles without formal velocity tracking → Historical analysis + velocity-based attribution modeling</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">Improved</div>
+                                <div class="impact-label">Forecasting</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Foundation Optimization -->
+                <div class="priority-category">
+                    <div class="priority-header">
+                        <div class="priority-icon">📊</div>
+                        <div>
+                            <div class="priority-title">MEDIUM PRIORITY OPPORTUNITIES</div>
+                            <div class="priority-subtitle">5% Impact - Ongoing Operational Enhancement</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="opportunity-list">
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>Response Time Automation</h4>
+                                <p class="opportunity-description">Manual response (hours/days variable) → &lt;4 hour automated response system</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">Competitive</div>
+                                <div class="impact-label">Advantage</div>
+                            </div>
+                        </li>
+                        
+                        <li class="opportunity-item">
+                            <div class="opportunity-details">
+                                <h4>Content Calendar Framework</h4>
+                                <p class="opportunity-description">Ad-hoc seller content → Systematic campaign scheduling + channel attribution</p>
+                            </div>
+                            <div class="opportunity-impact">
+                                <div class="impact-amount">Operational</div>
+                                <div class="impact-label">Consistency & Lead Gen Optimizations</div>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div style="background: #F4FDFF; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; border-left: 4px solid #114955;">
+                        <p style="font-size: 0.9rem; color: #666; margin: 0; text-align: center; font-style: italic;">
+                            <strong style="color: #114955;">Long-Term Value:</strong> Operational consistency = Predictable growth
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Summary -->
+            <div class="revenue-summary">
+                <h3 class="revenue-title">2026 Revenue Opportunities</h3>
+                <div class="total-opportunity">$117K</div>
+                <p class="confidence-note">Conservative estimates
+                    <br>High implementation confidence
+                    <br>Pending: 2023-2024 data to improve accuracy
+                    <br>Estimates, not guarantees. Some overlap in per project impact.</p>
+            </div>
+        </section>
+
+        <!-- Success Measurement Framework -->
+        <section class="measurement-section">
+            <div style="max-width: 1200px; margin: 0 auto; padding: 4rem 3rem; background: white;">
+                <h2 class="section-header">Success Measurement Framework</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    
+                    <!-- Executive KPIs -->
+                    <div style="background: #F4FDFF; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(17, 73, 85, 0.08); border-left: 4px solid #114955;">
+                        <h3 style="font-family: 'Lato', sans-serif; font-size: 1.2rem; font-weight: 700; color: #114955; margin-bottom: 1rem;">Executive KPIs (Success Metrics)</h3>
+                        <ul style="list-style: none; margin: 0; padding: 0;">
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Marketing ROI</li>
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Cost Per Listing</li>
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Digital Lead Attribution</li>
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Monthly New Lead Volume</li>
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Database Activation Rate</li>
+                        </ul>
+                    </div>
+
+                    <!-- Leading Indicators -->
+                    <div style="background: #FCEFEA; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(17, 73, 85, 0.08); border-left: 4px solid #F0C4B8;">
+                        <h3 style="font-family: 'Lato', sans-serif; font-size: 1.2rem; font-weight: 700; color: #114955; margin-bottom: 1rem;">Leading Indicators</h3>
+                        <p style="font-size: 0.85rem; color: #666; margin-bottom: 1rem; font-style: italic;">(Predict Success 30-60 Days Out)</p>
+                        <ul style="list-style: none; margin: 0; padding: 0;">
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Smart Plan Engagement</li>
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Pipeline Velocity</li>
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Multi-Channel Utilization / Automation</li>
+                        </ul>
+                    </div>
+
+                    <!-- Operational KPIs -->
+                    <div style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(17, 73, 85, 0.08); border: 2px solid #F5F5F5;">
+                        <h3 style="font-family: 'Lato', sans-serif; font-size: 1.2rem; font-weight: 700; color: #114955; margin-bottom: 1rem;">Operational KPIs</h3>
+                        <p style="font-size: 0.85rem; color: #666; margin-bottom: 1rem; font-style: italic;">(System Performance Metrics)</p>
+                        <ul style="list-style: none; margin: 0; padding: 0;">
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Lead-to-Appointment Rate</li>
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Appointment-to-Listing Rate</li>
+                            <li style="padding: 0.4rem 0; color: #666; font-size: 0.95rem;">• Overall Lead-to-Listing Rate</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+
+                <!-- Performance vs Industry Benchmarks -->
+                <h3 style="font-family: 'Lato', sans-serif; font-size: 1.6rem; font-weight: 700; color: #114955; margin-bottom: 2rem; text-align: center;">Performance vs. Industry Benchmarks</h3>
+                
+                <!-- Leading Indicators Table -->
+                <h4 style="font-family: 'Lato', sans-serif; font-size: 1.2rem; font-weight: 700; color: #114955; margin-bottom: 1rem;">Leading Indicators</h4>
+                <div class="kpi-table-container" style="margin-bottom: 2rem;">
+                    <table class="kpi-table">
+                        <thead>
+                            <tr>
+                                <th>Conversion Stage</th>
+                                <th>Current</th>
+                                <th>Industry Standard</th>
+                                <th>Gap Analysis</th>
+                                <th>Strategic Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="metric-name">Smart Plan Engagement</span></td>
+                                <td>15.8%</td>
+                                <td>15-25% Lofty</td>
+                                <td><strong>Low end of Gap</strong></td>
+                                <td>MEDIUM - Content optimization</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Pipeline Velocity</span></td>
+                                <td>12+ months</td>
+                                <td>12-18 months in lux markets</td>
+                                <td><strong>On target</strong></td>
+                                <td>MAINTAIN</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Multi-Channel Utilization</span></td>
+                                <td>10% estimate</td>
+                                <td>60%</td>
+                                <td><strong>Big gap</strong></td>
+                                <td>CRITICAL - Add SMS automation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Operational KPIs Table -->
+                <h4 style="font-family: 'Lato', sans-serif; font-size: 1.2rem; font-weight: 700; color: #114955; margin-bottom: 1rem;">Operational KPIs</h4>
+                <div class="kpi-table-container" style="margin-bottom: 2rem;">
+                    <table class="kpi-table">
+                        <thead>
+                            <tr>
+                                <th>Conversion Stage</th>
+                                <th>Current</th>
+                                <th>Industry Standard</th>
+                                <th>Gap Analysis</th>
+                                <th>Strategic Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="metric-name">Lead → Appointment</span></td>
+                                <td>16%</td>
+                                <td>15-25%</td>
+                                <td><strong>Low end of target</strong></td>
+                                <td>HIGH - Fix response time + nurture quality</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Appointment → Listing</span></td>
+                                <td>85%</td>
+                                <td>65% industry</td>
+                                <td><strong>Above benchmark</strong></td>
+                                <td>MAINTAIN</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Overall Lead → Listing</span></td>
+                                <td>9%</td>
+                                <td>10-12%</td>
+                                <td><strong>Gap</strong></td>
+                                <td>CRITICAL - Database activation focus</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Other Supportive Success Metrics -->
+                <h4 style="font-family: 'Lato', sans-serif; font-size: 1.2rem; font-weight: 700; color: #114955; margin-bottom: 1rem;">Other Supportive Success Metrics</h4>
+                <div class="kpi-table-container">
+                    <table class="kpi-table">
+                        <thead>
+                            <tr>
+                                <th>Conversion Stage</th>
+                                <th>Current</th>
+                                <th>Industry Standard</th>
+                                <th>Gap Analysis</th>
+                                <th>Strategic Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="metric-name">Email Open Rate</span></td>
+                                <td>4.5% YTD, 5.6% L90D</td>
+                                <td>20-25% industry</td>
+                                <td><strong>Gap</strong></td>
+                                <td>MEDIUM - Content quality + deliverability</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">SMS Utilization</span></td>
+                                <td>&lt;5%</td>
+                                <td>40%+ potential</td>
+                                <td><strong>Big Opportunity</strong><br><span style="font-size: 0.9em; color: #666;">Missing 55x performance</span></td>
+                                <td>CRITICAL</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Revenue Projection Methodology -->
+        <section style="background: #F4FDFF; padding: 3rem; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+            <div style="max-width: 1200px; margin: 0 auto;">
+                <h2 style="font-family: 'Libre Baskerville', serif; font-size: 2rem; color: #114955; margin-bottom: 1rem; text-align: center;">Revenue Projection Methodology</h2>
+                <p style="text-align: center; max-width: 600px; margin: 0 auto; font-size: 1.1rem; line-height: 1.7;">
+                    <a href="https://docs.google.com/spreadsheets/d/1OwvF54x8VWqIMND2YOYkUGbfl6T9OPnPJf6qkFWantA/edit?usp=sharing" target="_blank" style="color: #114955; text-decoration: underline; font-weight: 600;">Detailed Calculations</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Bottom Line Assessment -->
+        <section class="bottom-line">
+            <h2 class="bottom-line-title">Bottom Line Assessment</h2>
+            <div class="bottom-line-content">
+                <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">
+                    <strong>FOUNDATION STRENGTH:</strong> Danielle has built a premium seller business ($790K avg vs $757K market) with proven conversion capability (85% vs 65% industry appt → listing rate) and sophisticated educational content infrastructure.
+                </p>
+                
+                <div class="key-points">
+                    <div class="key-point">
+                        <h4>Core Opportunity</h4>
+                        <p>The constraint is systematic lead activation, not conversion capability. SMS implementation introduces $71K in revenue potential under proper nurture sequencing.</p>
+                    </div>
+                    
+                    <div class="key-point">
+                        <h4>Strategic Priority</h4>
+                        <p>Fix broken system integrations and implement ROI measurement before scaling. Current fragmented tech stack prevents optimization.</p>
+                    </div>
+                    
+                </div>
+                
+                <div class="key-point" style="grid-column: 1 / -1; margin-top: 1rem;">
+                    <h4>Next Steps</h4>
+                    <p>Focus on system integration strategy mapping and multi-channel automation frameworks (Phase 2: Strategy + Roadmap) beginning week of October 13th, 2025.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p style="color: #666; margin-bottom: 1rem;">Ready to unlock $150K in revenue opportunities?</p>
+            <a href="https://docs.google.com/spreadsheets/d/1_D-HWiZ_tFwXjo9Oc4oXBOHDccPxBY9TWXTEKj-6VY0/edit?gid=530663021#gid=530663021" class="next-steps-cta">Let's Go!</a>
+        </footer>
+    </div>
+</body>
+</html>
